@@ -163,6 +163,30 @@ GITHUB_RE = re.compile(
     r'https?://github\.com/([\w.-]+/[\w.-]+?)(?:\.git)?(?=[/\s"\'<>,;)\]]|$)'
 )
 
+# bioRxiv returns every preprint in the window, across all fields. Without a
+# relevance test the weekly issue fills up with cryo-EM, phylogenetics and
+# single-cell papers that merely happen to link a GitHub repo.
+MRI_TERMS_RE = re.compile(
+    r"""\b(
+        MRI | fMRI | sMRI | dMRI | qMRI | DTI | DWI
+      | magnetic\s+resonance\s+imaging
+      | neuroimaging
+      | tractography
+      | diffusion[\s-]weighted
+      | voxel[\s-]based\s+morphometry
+      | cortical\s+thickness
+      | resting[\s-]state
+      | blood[\s-]oxygen
+      | BOLD\s+signal
+      | T1[\s-]weighted | T2[\s-]weighted
+      | FreeSurfer | fMRIPrep | FSL | AFNI | SPM12
+      | white\s+matter\s+(tract|bundle)
+      | brain\s+parcellation
+    )\b""",
+    re.I | re.X,
+)
+
+
 def search_biorxiv(known: set[str]) -> list[dict]:
     start_str = SINCE.strftime("%Y-%m-%d")
     end_str   = NOW.strftime("%Y-%m-%d")
@@ -182,8 +206,15 @@ def search_biorxiv(known: set[str]) -> list[dict]:
     seen_slugs = set()
     candidates = []
 
+    skipped = 0
+
     for paper in papers:
-        text    = (paper.get("title", "") + " " + paper.get("abstract", ""))
+        text = (paper.get("title", "") + " " + paper.get("abstract", ""))
+
+        if not MRI_TERMS_RE.search(text):
+            skipped += 1
+            continue
+
         matches = GITHUB_RE.findall(text)
 
         for slug in matches:
@@ -201,6 +232,7 @@ def search_biorxiv(known: set[str]) -> list[dict]:
                 "paper_url":   f"https://www.biorxiv.org/content/{doi}" if doi else "",
             })
 
+    print(f"  {skipped} paper(s) skipped as not MRI-related")
     return candidates
 
 

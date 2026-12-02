@@ -118,3 +118,11 @@
   language: Python
   date_added: 2026-10-05
   modality: diffusion
+
+- name: osl-dynamics
+  description: Models dynamic brain networks from fMRI and M/EEG data using hidden Markov models and DyNeMo, inferring recurring network states and their time courses.
+  url: https://osl-dynamics.readthedocs.io/
+  github: OHBA-analysis/osl-dynamics
+  language: Python
+  date_added: 2026-12-02
+  modality: fMRI

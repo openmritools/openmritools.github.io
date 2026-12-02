@@ -56,3 +56,4 @@
 - ColeLab/ColeAnticevicNetPartition  # parcellation data release, not software
 - brainglobe/brainglobe-atlasapi  # preclinical/microscopy atlases
 - brainglobe/brainrender         # preclinical/microscopy visualisation
+- csinva/weight-space-programming-autoresearch  # agentic-LLM research tagged `fmri`, not an MRI tool
