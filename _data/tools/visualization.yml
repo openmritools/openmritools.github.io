@@ -146,3 +146,11 @@
   language: JavaScript
   date_added: 2026-08-16
   modality: multi
+
+- name: yabplot
+  description: Python library for plotting cortical regions, subcortical structures, white-matter tracts, connectomes, and voxel- or vertex-wise maps.
+  url: https://teanijarv.github.io/yabplot/
+  github: teanijarv/yabplot
+  language: Python
+  date_added: 2026-12-29
+  modality: multi

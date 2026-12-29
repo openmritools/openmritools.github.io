@@ -57,3 +57,4 @@
 - brainglobe/brainglobe-atlasapi  # preclinical/microscopy atlases
 - brainglobe/brainrender         # preclinical/microscopy visualisation
 - csinva/weight-space-programming-autoresearch  # agentic-LLM research tagged `fmri`, not an MRI tool
+- NeuroAIHub/BrainPilot         # general neuroscience agent workspace (EEG, calcium, spikes); fMRI is one modality of many
