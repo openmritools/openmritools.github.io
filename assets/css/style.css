@@ -621,6 +621,15 @@ body {
 
 .hidden { display: none !important; }
 
+.no-results {
+  padding: 28px 0;
+  color: var(--muted);
+}
+
+.no-results a {
+  color: var(--text);
+}
+
 .mobile-modality {
   display: none;
 }

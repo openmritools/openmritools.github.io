@@ -187,12 +187,14 @@ title: Open MRI Tools
   </tbody>
 </table>
 
+<p class="no-results hidden" id="no-results">No tools match. Know one that should be here? <a href="{{ '/contribute/' | relative_url }}">Suggest it</a>.</p>
+
 <script>
   const groups = {
     all:            null,
     foundations:    ['foundations'],
-    prepare:        ['data_conversion', 'qc', 'preprocessing', 'registration_normalization'],
-    analyze:        ['statistical_analysis', 'connectivity'],
+    prepare:        ['data_conversion', 'qc', 'preprocessing', 'registration_normalization', 'harmonization'],
+    analyze:        ['statistical_analysis', 'connectivity', 'diffusion_analysis'],
     visualize:      ['visualization', 'libraries'],
     infrastructure: ['workflow_managers'],
     resources:      ['datasets', 'consortia', 'standards_protocols', 'preregistration', 'community', 'training_events', 'general_purpose']
@@ -221,11 +223,22 @@ title: Open MRI Tools
     {% endfor %}
   };
 
+  // Search covers name, description, category and modality. Hyphens count as spaces,
+  // so "skull stripping" finds "skull-stripping".
+  const modalitySearch = { fMRI: 'fmri functional', structural: 'structural', diffusion: 'diffusion dwi dmri', ASL: 'asl arterial spin labeling perfusion', multi: 'multi modal' };
+  const normalize = s => (s || '').toLowerCase().replace(/[-\u2013_/]+/g, ' ').replace(/\s+/g, ' ').trim();
+
   const mainPills      = document.querySelectorAll('#pills .pill');
   const subPillsEl     = document.getElementById('sub-pills');
   const search         = document.getElementById('search');
   const tbody          = document.getElementById('tool-list');
   const toolRows       = document.querySelectorAll('#tool-list tr:not(.section-header)');
+  const searchText     = new Map([...toolRows].map(row => [row, {
+    text: normalize(row.dataset.name + ' ' + row.dataset.desc),
+    // Matched from the start of a word, so "registration" doesn't hit "Preregistration"
+    tags: ' ' + normalize((categoryNames[row.dataset.category] || '') + ' ' + (modalitySearch[row.dataset.modality] || ''))
+  }]));
+  const noResultsEl    = document.getElementById('no-results');
   const headers        = document.querySelectorAll('#tool-list tr.section-header');
   const originalOrder  = [...tbody.children];
   const countEl        = document.getElementById('tool-count');
@@ -362,7 +375,7 @@ title: Open MRI Tools
   }
 
   function applyFilters() {
-    const q         = search.value.toLowerCase().trim();
+    const terms     = normalize(search.value).split(' ').filter(Boolean);
     const isNewView = activeFilter === 'new';
     const groupCats = isNewView ? null : groups[activeFilter];
     const allowed   = activeSubFilter ? [activeSubFilter] : groupCats;
@@ -377,17 +390,8 @@ title: Open MRI Tools
         .slice(0, 25);
       top10 = new Set(sorted);
 
-      // Reorder DOM: place section header then tools in date-descending order
-      const seenCats = new Set();
-      for (const row of sorted) {
-        const cat = row.dataset.category;
-        if (!seenCats.has(cat)) {
-          const header = [...headers].find(h => h.dataset.category === cat);
-          if (header) tbody.appendChild(header);
-          seenCats.add(cat);
-        }
-        tbody.appendChild(row);
-      }
+      // Reorder DOM: one flat list, newest first
+      sorted.forEach(row => tbody.appendChild(row));
     } else {
       // Restore default order: categories in original order, non-GitHub tools first within each category
       for (const el of originalOrder) {
@@ -406,7 +410,8 @@ title: Open MRI Tools
     let visible = 0;
     toolRows.forEach(row => {
       const catMatch      = isNewView ? top10.has(row) : (!allowed || allowed.includes(row.dataset.category));
-      const textMatch     = !q || row.dataset.name.includes(q) || row.dataset.desc.includes(q);
+      const { text, tags } = searchText.get(row);
+      const textMatch     = terms.every(t => text.includes(t) || tags.includes(' ' + t));
       const langMatch     = !activeLang || row.dataset.lang === activeLang;
       const modalityMatch = !activeModality || row.dataset.modality === activeModality || (activeModality !== 'multi' && row.dataset.modality === 'multi');
       const show = catMatch && textMatch && langMatch && modalityMatch;
@@ -414,17 +419,18 @@ title: Open MRI Tools
       if (show) visible++;
     });
 
+    // Sorted views mix categories, so category headings only apply to the default order
+    const isFlat = isNewView || !!starsSortDir;
     headers.forEach(header => {
       const cat = header.dataset.category;
-      const catAllowed = isNewView ? [...top10].some(r => r.dataset.category === cat)
-                                   : (!allowed || allowed.includes(cat));
-      const hasVisible = catAllowed && [...toolRows].some(
+      const hasVisible = !isFlat && [...toolRows].some(
         r => r.dataset.category === cat && !r.classList.contains('hidden')
       );
       header.classList.toggle('hidden', !hasVisible);
     });
 
     countEl.textContent = visible + ' tool' + (visible === 1 ? '' : 's');
+    noResultsEl.classList.toggle('hidden', visible > 0);
     updateURL();
 
     if (starsSortDir) {
@@ -436,16 +442,7 @@ title: Open MRI Tools
         const sb = parseInt(b.dataset.stars) || 0;
         return starsSortDir === 'desc' ? sb - sa : sa - sb;
       });
-      const seenCats = new Set();
-      for (const row of [...withGithub, ...noGithub]) {
-        const cat = row.dataset.category;
-        if (!seenCats.has(cat)) {
-          const header = [...headers].find(h => h.dataset.category === cat);
-          if (header) { header.classList.remove('hidden'); tbody.appendChild(header); }
-          seenCats.add(cat);
-        }
-        tbody.appendChild(row);
-      }
+      [...withGithub, ...noGithub].forEach(row => tbody.appendChild(row));
     }
   }
 
