@@ -246,3 +246,11 @@
   language: Python
   date_added: 2026-08-06
   modality: fMRI
+
+- name: GLMsingle
+  description: Toolbox for accurate single-trial response estimates in fMRI time-series data.
+  url: https://glmsingle.readthedocs.io
+  github: cvnlab/GLMsingle
+  language: MATLAB/Python
+  date_added: 2027-01-02
+  modality: fMRI

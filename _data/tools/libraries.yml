@@ -119,3 +119,27 @@
   modality: multi
   added_by: jondeuce
   added_by_github: jondeuce
+
+- name: nnU-Net
+  description: Biomedical image segmentation framework that automatically configures preprocessing, network, and training to fit a dataset.
+  url: https://github.com/MIC-DKFZ/nnUNet
+  github: MIC-DKFZ/nnUNet
+  language: Python
+  date_added: 2027-01-02
+  modality: multi
+
+- name: TorchIO
+  description: Python library for loading, preprocessing, and augmenting 3D medical images for deep learning.
+  url: https://docs.torchio.org
+  github: TorchIO-project/torchio
+  language: Python
+  date_added: 2027-01-02
+  modality: multi
+
+- name: PyPulseq
+  description: Python package for designing MRI pulse sequences in the vendor-neutral Pulseq format.
+  url: https://pypulseq.readthedocs.io
+  github: pulseq/pypulseq
+  language: Python
+  date_added: 2027-01-02
+  modality: multi

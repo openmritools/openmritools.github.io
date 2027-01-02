@@ -12,6 +12,7 @@
 - spm/spm                        # listed via fil.ion.ucl.ac.uk/spm
 - afni/afni                      # listed via afni.nimh.nih.gov
 - translationalneuromodeling/tapas  # listed via ComputationalPsychiatry org
+- niivue/niivue                  # moved; listed as niivue/mono
 
 # ── Not MRI — belong on openimagingtools.com (EEG/MEG) ──
 - mne-tools/mne-python

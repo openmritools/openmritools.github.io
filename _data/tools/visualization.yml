@@ -154,3 +154,11 @@
   language: Python
   date_added: 2026-12-29
   modality: multi
+
+- name: NiiVue
+  description: Web-based medical image viewer for displaying volumes and surfaces in the browser.
+  url: https://niivue.com
+  github: niivue/mono
+  language: TypeScript
+  date_added: 2027-01-02
+  modality: multi

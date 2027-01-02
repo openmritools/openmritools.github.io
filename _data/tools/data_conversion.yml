@@ -53,3 +53,11 @@
   language: Python
   date_added: 2026-06-23
   modality: multi
+
+- name: phys2bids
+  description: Converts physiological recordings (AcqKnowledge, LabChart, Spike2, GE) to BIDS format.
+  url: https://phys2bids.readthedocs.io
+  github: physiopy/phys2bids
+  language: Python
+  date_added: 2027-01-02
+  modality: fMRI

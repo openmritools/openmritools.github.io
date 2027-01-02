@@ -298,3 +298,43 @@
   language: Python
   date_added: 2026-08-16
   modality: structural
+
+- name: QSMxT
+  description: End-to-end, BIDS-native pipeline for quantitative susceptibility mapping (QSM), from DICOMs to susceptibility maps.
+  url: https://qsmxt.github.io
+  github: QSMxT/QSMxT
+  language: Rust
+  date_added: 2027-01-02
+  modality: multi
+
+- name: SEPIA
+  description: MATLAB graphical interface for building quantitative susceptibility mapping (QSM) pipelines from several existing toolboxes.
+  url: https://sepia-documentation.readthedocs.io
+  github: kschan0214/sepia
+  language: MATLAB
+  date_added: 2027-01-02
+  modality: multi
+
+- name: HD-BET
+  description: Deep learning brain extraction (skull-stripping) tool for multi-sequence MRI.
+  url: https://github.com/MIC-DKFZ/HD-BET
+  github: MIC-DKFZ/HD-BET
+  language: Python
+  date_added: 2027-01-02
+  modality: structural
+
+- name: PyDeface
+  description: Defacing tool that removes facial structure from MRI images.
+  url: https://github.com/poldracklab/pydeface
+  github: poldracklab/pydeface
+  language: Python
+  date_added: 2027-01-02
+  modality: structural
+
+- name: rapidtide
+  description: Suite of programs for modelling, visualizing, and removing physiological blood-flow signals from fMRI data using time-lag analysis.
+  url: https://rapidtide.readthedocs.io
+  github: bbfrederick/rapidtide
+  language: Python
+  date_added: 2027-01-02
+  modality: fMRI

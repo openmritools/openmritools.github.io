@@ -81,3 +81,9 @@
   github: epics-lab/BrainFMBench
   date_added: 2026-11-16
   modality: structural
+
+- name: Computational Foundations for Neuroscience
+  description: Open online course by Tor Wager on statistics and modelling for neuroscience, covering the GLM, mixed effects, and encoding and decoding models, with MATLAB and Python examples.
+  url: https://torwager.github.io/ComputationalFoundations/
+  github: torwager/ComputationalFoundations
+  date_added: 2027-01-02
