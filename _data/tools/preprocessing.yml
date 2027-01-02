@@ -338,3 +338,17 @@
   language: Python
   date_added: 2027-01-02
   modality: fMRI
+
+- name: Osprey
+  description: MATLAB suite for processing, modelling, and quantifying magnetic resonance spectroscopy (MRS) data, from raw scanner files to metabolite estimates.
+  url: https://schorschinho.github.io/osprey/
+  github: schorschinho/osprey
+  language: MATLAB
+  date_added: 2027-01-02
+
+- name: Gannet
+  description: Automated MATLAB toolkit for analyzing edited magnetic resonance spectroscopy (MRS) data, such as GABA measurements.
+  url: https://markmikkelsen.github.io/Gannet-docs/
+  github: markmikkelsen/Gannet
+  language: MATLAB
+  date_added: 2027-01-02
