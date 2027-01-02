@@ -1,0 +1,43 @@
+# Spectroscopy tools
+
+- name: Osprey
+  description: MATLAB suite for processing, modelling, and quantifying magnetic resonance spectroscopy (MRS) data, from raw scanner files to metabolite estimates.
+  url: https://schorschinho.github.io/osprey/
+  github: schorschinho/osprey
+  language: MATLAB
+  date_added: 2027-01-02
+
+- name: Gannet
+  description: Automated MATLAB toolkit for analyzing edited magnetic resonance spectroscopy (MRS) data, such as GABA measurements.
+  url: https://markmikkelsen.github.io/Gannet-docs/
+  github: markmikkelsen/Gannet
+  language: MATLAB
+  date_added: 2027-01-02
+
+- name: FID-A
+  description: MATLAB toolbox for simulating and processing in-vivo magnetic resonance spectroscopy (MRS) data.
+  url: https://github.com/CIC-methods/FID-A
+  github: CIC-methods/FID-A
+  language: MATLAB
+  date_added: 2027-01-02
+
+- name: spant
+  description: R package for reading, visualizing, and processing MRS data, with automated metabolite fitting.
+  url: https://martin3141.github.io/spant/
+  github: martin3141/spant
+  language: R
+  date_added: 2027-01-02
+
+- name: suspect
+  description: Python package for processing MRS data, with readers for common formats and building blocks for custom pipelines.
+  url: https://suspect.readthedocs.io/en/latest/
+  github: openmrslab/suspect
+  language: Python
+  date_added: 2027-01-02
+
+- name: spec2nii
+  description: Converts MRS data from many scanner formats to the NIfTI-MRS standard.
+  url: https://github.com/wtclarke/spec2nii
+  github: wtclarke/spec2nii
+  language: Python
+  date_added: 2027-01-02

@@ -25,6 +25,9 @@
 - id: diffusion_analysis
   name: Diffusion Analysis
 
+- id: spectroscopy
+  name: Spectroscopy
+
 - id: visualization
   name: Visualization
 
